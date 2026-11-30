@@ -1,59 +1,25 @@
-# Biblioteca - API REST
+# Biblioteca
 
-API REST para controlar leitores, livros e empréstimos da biblioteca do campus.
-Feita com Django, Django REST Framework, PostgreSQL e Docker.
+Nome: Enzo Oertel Ferreira Fonseca
+Matrícula: 202420129
 
-**Aluno:** Enzo Oertel Ferreira Fonseca
-**Matrícula:** 202420129
-
-- Repositório no GitHub: https://github.com/oertelenzo/biblioteca
-- Imagem no Docker Hub: https://hub.docker.com/r/enzooertel/biblioteca-web
+GitHub: https://github.com/oertelenzo/biblioteca
+Docker Hub: https://hub.docker.com/r/enzooertel/biblioteca-web
 
 ## Como rodar
 
-Pré-requisitos: Git e Docker (com Docker Compose).
+1. Clonar o repositório:
+git clone https://github.com/oertelenzo/biblioteca.git
+cd biblioteca
 
-1. Clone o repositório:
+2. Criar o .env a partir do exemplo:
+cp .env.example .env
 
-   ```bash
-   git clone https://github.com/oertelenzo/biblioteca.git
-   cd biblioteca
-   ```
+3. Subir com o docker compose:
+docker compose up --build
 
-2. Crie o `.env` a partir do exemplo (e troque os valores se quiser):
-
-   ```bash
-   cp .env.example .env
-   ```
-
-3. Suba os containers:
-
-   ```bash
-   docker compose up --build
-   ```
-
-4. A API fica disponível em: http://localhost:8000/api/
-
-## Rotas
-
-| Rota | Métodos |
-|------|---------|
-| `/api/livros/` | GET, POST |
-| `/api/livros/<id>/` | GET, PUT, PATCH, DELETE |
-| `/api/leitores/` | GET, POST |
-| `/api/leitores/<id>/` | GET, PUT, PATCH, DELETE |
-| `/api/emprestimos/` | GET, POST (filtro: `?status=EMPRESTADO` ou `?status=DEVOLVIDO`) |
-| `/api/emprestimos/<id>/` | GET, PUT, PATCH, DELETE |
-| `/api/emprestimos/ativos/` | GET |
-
-Para acessar o Django Admin (http://localhost:8000/admin/), crie um superusuário:
-
-```bash
-docker compose exec web python manage.py createsuperuser
-```
+4. A API fica em http://localhost:8000/api/
 
 ## Imagem no Docker Hub
 
-```bash
 docker pull enzooertel/biblioteca-web:v1
-```
