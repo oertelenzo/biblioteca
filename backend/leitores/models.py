@@ -7,9 +7,5 @@ class Leitor(models.Model):
     senha = models.CharField(max_length=128)
     data_cadastro = models.DateTimeField(auto_now_add=True)
 
-    class Meta:
-        verbose_name = "leitor"
-        verbose_name_plural = "leitores"
-
     def __str__(self):
         return self.nome

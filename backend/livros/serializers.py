@@ -6,9 +6,9 @@ from .models import Livro
 class LivroSerializer(serializers.ModelSerializer):
     class Meta:
         model = Livro
-        fields = ["id", "titulo", "autor", "genero", "ano_publicacao"]
+        fields = ['id', 'titulo', 'autor', 'genero', 'ano_publicacao']
 
-    def validate_ano_publicacao(self, value):
-        if value < 1450 or value > 2026:
-            raise serializers.ValidationError("Ano de publicação inválido.")
-        return value
+    def validate_ano_publicacao(self, ano_publicacao):
+        if ano_publicacao < 1450 or ano_publicacao > 2026:
+            raise serializers.ValidationError('Ano de publicação inválido.')
+        return ano_publicacao

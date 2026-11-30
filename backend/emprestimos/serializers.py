@@ -4,34 +4,26 @@ from .models import Emprestimo
 
 
 class EmprestimoSerializer(serializers.ModelSerializer):
-    leitor_nome = serializers.CharField(source="leitor.nome", read_only=True)
-    livro_titulo = serializers.CharField(source="livro.titulo", read_only=True)
+    leitor_nome = serializers.CharField(source='leitor.nome', read_only=True)
+    livro_titulo = serializers.CharField(source='livro.titulo', read_only=True)
 
     class Meta:
         model = Emprestimo
         fields = [
-            "id",
-            "data_emprestimo",
-            "data_devolucao",
-            "status",
-            "leitor",
-            "leitor_nome",
-            "livro",
-            "livro_titulo",
+            'id', 'data_emprestimo', 'data_devolucao', 'status',
+            'leitor', 'leitor_nome', 'livro', 'livro_titulo',
         ]
 
-    def validate(self, data):
-        # No PATCH pode vir só uma das datas: a outra vem do registro salvo
-        data_emprestimo = data.get(
-            "data_emprestimo", getattr(self.instance, "data_emprestimo", None)
-        )
-        data_devolucao = data.get(
-            "data_devolucao", getattr(self.instance, "data_devolucao", None)
-        )
-        if data_emprestimo and data_devolucao and data_devolucao <= data_emprestimo:
+    def validate(self, dados):
+        data_emprestimo = dados.get('data_emprestimo')
+        data_devolucao = dados.get('data_devolucao')
+
+        # no PATCH, o campo que não veio continua com o valor já salvo
+        if self.instance:
+            data_emprestimo = data_emprestimo or self.instance.data_emprestimo
+            data_devolucao = data_devolucao or self.instance.data_devolucao
+
+        if data_devolucao <= data_emprestimo:
             raise serializers.ValidationError(
-                {
-                    "data_devolucao": "A data de devolução precisa ser depois da data do empréstimo."
-                }
-            )
-        return data
+                'A data de devolução precisa ser depois da data do empréstimo.')
+        return dados

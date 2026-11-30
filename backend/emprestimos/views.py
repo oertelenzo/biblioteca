@@ -11,14 +11,14 @@ class EmprestimoViewSet(viewsets.ModelViewSet):
     serializer_class = EmprestimoSerializer
 
     def get_queryset(self):
-        queryset = Emprestimo.objects.all()
-        status_filtro = self.request.query_params.get("status")
-        if status_filtro:
-            queryset = queryset.filter(status=status_filtro.upper())
-        return queryset
+        emprestimos = Emprestimo.objects.all()
+        status = self.request.query_params.get('status')
+        if status:
+            emprestimos = emprestimos.filter(status=status.upper())
+        return emprestimos
 
-    @action(detail=False, methods=["get"])
+    @action(detail=False, methods=['get'])
     def ativos(self, request):
-        emprestimos = Emprestimo.objects.filter(status="EMPRESTADO")
+        emprestimos = Emprestimo.objects.filter(status='EMPRESTADO')
         serializer = self.get_serializer(emprestimos, many=True)
         return Response(serializer.data)

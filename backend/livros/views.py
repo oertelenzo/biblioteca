@@ -6,13 +6,14 @@ from .models import Livro
 from .serializers import LivroSerializer
 
 
-@api_view(["GET", "POST"])
-def livro_lista(request):
-    if request.method == "GET":
+@api_view(['GET', 'POST'])
+def livros_lista(request):
+    if request.method == 'GET':
         livros = Livro.objects.all()
         serializer = LivroSerializer(livros, many=True)
         return Response(serializer.data)
 
+    # POST: criar um livro novo
     serializer = LivroSerializer(data=request.data)
     if serializer.is_valid():
         serializer.save()
@@ -20,26 +21,25 @@ def livro_lista(request):
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
-@api_view(["GET", "PUT", "PATCH", "DELETE"])
+@api_view(['GET', 'PUT', 'PATCH', 'DELETE'])
 def livro_detalhe(request, id):
     try:
         livro = Livro.objects.get(id=id)
     except Livro.DoesNotExist:
-        return Response(
-            {"detail": "Livro não encontrado."}, status=status.HTTP_404_NOT_FOUND
-        )
+        return Response({'detail': 'Livro não encontrado.'}, status=status.HTTP_404_NOT_FOUND)
 
-    if request.method == "GET":
+    if request.method == 'GET':
         serializer = LivroSerializer(livro)
         return Response(serializer.data)
 
-    if request.method in ("PUT", "PATCH"):
-        parcial = request.method == "PATCH"
-        serializer = LivroSerializer(livro, data=request.data, partial=parcial)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    if request.method == 'DELETE':
+        livro.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
-    livro.delete()
-    return Response(status=status.HTTP_204_NO_CONTENT)
+    # PUT (atualiza tudo) ou PATCH (atualiza só uma parte)
+    parcial = request.method == 'PATCH'
+    serializer = LivroSerializer(livro, data=request.data, partial=parcial)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
