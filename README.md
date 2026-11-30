@@ -7,7 +7,7 @@ Feita com Django, Django REST Framework, PostgreSQL e Docker.
 **Matrícula:** 202420129
 
 - Repositório no GitHub: https://github.com/oertelenzo/biblioteca
-- Imagem no Docker Hub: https://hub.docker.com/r/oertelenzo/biblioteca-web
+- Imagem no Docker Hub: https://hub.docker.com/r/enzooertel/biblioteca-web
 
 ## Como rodar
 
@@ -55,5 +55,5 @@ docker compose exec web python manage.py createsuperuser
 ## Imagem no Docker Hub
 
 ```bash
-docker pull oertelenzo/biblioteca-web:v1
+docker pull enzooertel/biblioteca-web:v1
 ```
